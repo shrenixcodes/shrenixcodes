@@ -11,9 +11,9 @@
 <text x="44" y="38" class="m" font-size="12" letter-spacing="3" fill="#b8c2dc">SIGNAL</text>
 <text x="872" y="38" class="m" font-size="12" fill="#8a92a8" text-anchor="end">updated 2026-12-01</text>
 <line x1="24" y1="56" x2="876" y2="56" stroke="#1d2130"/>
-<g class="in" style="animation-delay:0.10s"><text x="40.0" y="118" class="s" font-size="34" font-weight="700" fill="#eef1f8">1,888</text><text x="40.0" y="140" class="m" font-size="11.5" fill="#8a92a8">contributions · 12m</text></g>
+<g class="in" style="animation-delay:0.10s"><text x="40.0" y="118" class="s" font-size="34" font-weight="700" fill="#eef1f8">1,890</text><text x="40.0" y="140" class="m" font-size="11.5" fill="#8a92a8">contributions · 12m</text></g>
 <line x1="194.4" y1="80" x2="194.4" y2="146" stroke="#1d2130"/>
-<g class="in" style="animation-delay:0.18s"><text x="210.4" y="118" class="s" font-size="34" font-weight="700" fill="#eef1f8">1,131</text><text x="210.4" y="140" class="m" font-size="11.5" fill="#8a92a8">commits · 12m</text></g>
+<g class="in" style="animation-delay:0.18s"><text x="210.4" y="118" class="s" font-size="34" font-weight="700" fill="#eef1f8">1,133</text><text x="210.4" y="140" class="m" font-size="11.5" fill="#8a92a8">commits · 12m</text></g>
 <line x1="364.8" y1="80" x2="364.8" y2="146" stroke="#1d2130"/>
 <g class="in" style="animation-delay:0.26s"><text x="380.8" y="118" class="s" font-size="34" font-weight="700" fill="#eef1f8">30 d</text><text x="380.8" y="140" class="m" font-size="11.5" fill="#8a92a8">current streak</text></g>
 <line x1="535.2" y1="80" x2="535.2" y2="146" stroke="#1d2130"/>
@@ -26,11 +26,11 @@
 <rect class="g" x="708.9" y="198" width="41.2" height="8" fill="#99ccff" style="animation-delay:0.46s"/>
 <rect class="g" x="752.1" y="198" width="41.2" height="8" fill="#b8c2dc" style="animation-delay:0.54s"/>
 <rect class="g" x="795.3" y="198" width="19.6" height="8" fill="#8a92a8" style="animation-delay:0.62s"/>
-<rect class="g" x="816.8" y="198" width="41.2" height="8" fill="#5c6175" style="animation-delay:0.70s"/>
-<rect x="40.0" y="227" width="9" height="9" fill="#2424d9"/><text x="55.0" y="236" class="m" font-size="12.5" fill="#b8c2dc">Python 61%</text>
-<rect x="155.0" y="227" width="9" height="9" fill="#6699ff"/><text x="170.0" y="236" class="m" font-size="12.5" fill="#b8c2dc">TypeScript 21%</text>
-<rect x="300.4" y="227" width="9" height="9" fill="#99ccff"/><text x="315.4" y="236" class="m" font-size="12.5" fill="#b8c2dc">Java 5%</text>
-<rect x="392.6" y="227" width="9" height="9" fill="#b8c2dc"/><text x="407.6" y="236" class="m" font-size="12.5" fill="#b8c2dc">Rust 5%</text>
-<rect x="484.8" y="227" width="9" height="9" fill="#8a92a8"/><text x="499.8" y="236" class="m" font-size="12.5" fill="#b8c2dc">HTML 3%</text>
-<rect x="577.0" y="227" width="9" height="9" fill="#5c6175"/><text x="592.0" y="236" class="m" font-size="12.5" fill="#b8c2dc">other 5%</text>
+<rect class="g" x="816.8" y="198" width="43.2" height="8" fill="#5c6175" style="animation-delay:0.70s"/>
+<rect x="40.0" y="227.0" width="9" height="9" fill="#2424d9"/><text x="55.0" y="236.0" class="m" font-size="12.5" fill="#b8c2dc">Python 61%</text>
+<rect x="155.0" y="227.0" width="9" height="9" fill="#6699ff"/><text x="170.0" y="236.0" class="m" font-size="12.5" fill="#b8c2dc">TypeScript 21%</text>
+<rect x="300.4" y="227.0" width="9" height="9" fill="#99ccff"/><text x="315.4" y="236.0" class="m" font-size="12.5" fill="#b8c2dc">Java 5%</text>
+<rect x="392.6" y="227.0" width="9" height="9" fill="#b8c2dc"/><text x="407.6" y="236.0" class="m" font-size="12.5" fill="#b8c2dc">Rust 5%</text>
+<rect x="484.8" y="227.0" width="9" height="9" fill="#8a92a8"/><text x="499.8" y="236.0" class="m" font-size="12.5" fill="#b8c2dc">HTML 3%</text>
+<rect x="577.0" y="227.0" width="9" height="9" fill="#5c6175"/><text x="592.0" y="236.0" class="m" font-size="12.5" fill="#b8c2dc">other 5%</text>
 </svg>
