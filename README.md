@@ -29,9 +29,13 @@ I also have a chronic habit of popping the hood open to see how things tick — 
 
 ## portfolio
 
-<a href="https://shrenixcodesportfolio.vercel.app/"><img src="assets/portfolio.jpg" width="100%" alt="Screenshot of shrenixcodesportfolio.vercel.app: a deep blue 3D room with the word ABOUT in huge black letters curving across its walls, and the about-me text wrapped around the room beneath it." /></a>
+<p align="center">
+  <a href="https://shrenixcodesportfolio.vercel.app/"><img src="assets/portfolio.jpg" width="48%" alt="Projected 3D room in shrenixcodesportfolio.vercel.app: a deep-blue room with ABOUT in oversized black type folding seamlessly across the floor and walls." /></a>&nbsp;<a href="https://shrenixcodesportfolio.vercel.app/?cosmic=1"><img src="assets/portfolio-cosmic.jpg" width="48%" alt="Cosmic orbital project showcase behind the red corridor: refractive glass sculptures orbiting beneath green auroras and stars." /></a><br/>
+  <a href="https://shrenixcodesportfolio.vercel.app/?basement=1"><img src="assets/portfolio-basement.jpg" width="48%" alt="The basement archive behind the left wall: an amber-lit CRT terminal, desk, chalkboard equations, and a flickering CHECK CONTENTS filing cabinet." /></a>&nbsp;<a href="https://shrenixcodesportfolio.vercel.app/?level94=1"><img src="assets/portfolio-backrooms.png" width="48%" alt="Backrooms Level 94 past the filing cabinet: low-resolution PSX rolling green hills, winding grey road, white houses, and water tower." /></a><br/>
+  <sub><code>01</code> projected 3D room &nbsp;·&nbsp; <code>02</code> cosmic orbit <i>(beyond the red corridor)</i> &nbsp;·&nbsp; <code>03</code> the basement <i>(CRT archive)</i> &nbsp;·&nbsp; <code>04</code> Backrooms Level 94 <i>(past the filing cabinet)</i></sub>
+</p>
 
-**[shrenixcodesportfolio.vercel.app](https://shrenixcodesportfolio.vercel.app/)** &nbsp;·&nbsp; because a sensible two-page PDF felt too boring: press <kbd>L</kbd> to step into a 3D room, look around with the mouse, and scroll to send each section (`about`, `education`, `experience`) wrapping around the walls in giant type.
+**[shrenixcodesportfolio.vercel.app](https://shrenixcodesportfolio.vercel.app/)** &nbsp;·&nbsp; because a sensible two-page PDF felt way too sane: press <kbd>L</kbd> to step inside a deep-blue 3D room where my resume scrolls floor-to-ceiling in giant type. Keep looking around and things escalate fast — behind one wall is a flickering red corridor into a **cosmic orbital** project galaxy, and behind the other hides a chalk-marked **basement** with a humming CRT credential archive and a suspicious filing cabinet that drops you straight into **Backrooms Level 94** *(and a surprisingly peaceful hilltop picnic, if you go looking for it)*.
 
 &nbsp;
 
