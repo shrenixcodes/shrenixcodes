@@ -2,7 +2,6 @@
 
 <p align="center">
   <a href="https://shrenixcodesportfolio.vercel.app/"><b>portfolio</b></a> &nbsp;✦&nbsp;
-  <a href="https://github.com/shrenixcodes"><b>github</b></a> &nbsp;✦&nbsp;
   <a href="https://www.linkedin.com/in/shreyan-bag-a81328351"><b>linkedin</b></a> &nbsp;✦&nbsp;
   <a href="mailto:subhoberh2004@gmail.com"><b>email</b></a>
 </p>
@@ -144,11 +143,11 @@ I also have a chronic habit of popping the hood open to see how things tick — 
 
 ## activity
 
-<img src="assets/signal.svg" width="100%" alt="GitHub numbers for the last 12 months: contributions, commits, current and longest streak, public repositories, and the share of each main language across public repositories. Refreshed daily." />
+<img src="assets/signal.svg" width="100%" alt="GitHub numbers for the last 12 months: contributions, commits, current and longest streak, public repositories, and the share of each main language across public repositories. Refreshed every 6 hours." />
 
-<img src="assets/activity.svg" width="100%" alt="Line chart of daily contributions over the last 31 days, with the peak day marked. Refreshed daily." />
+<img src="assets/activity.svg" width="100%" alt="Line chart of daily contributions over the last 31 days, with the peak day marked. Refreshed every 6 hours." />
 
-<sub>live-pulled from the GitHub GraphQL API by [scripts/stats.py](scripts/stats.py) and refreshed daily via GitHub Actions — zero third-party stat servers were harmed</sub>
+<sub>live-pulled from the GitHub GraphQL API by [scripts/stats.py](scripts/stats.py) and refreshed every 6 hours via GitHub Actions — zero third-party stat servers were harmed</sub>
 
 &nbsp;
 
@@ -158,7 +157,7 @@ I also have a chronic habit of popping the hood open to see how things tick — 
 
 <sub>still scrolling? same. if you're building something weird, useful, or mildly over-engineered — say hi (my inbox is open, and so are 47 terminal tabs).</sub>
 
-**[portfolio](https://shrenixcodesportfolio.vercel.app/)** &nbsp;✦&nbsp; **[github](https://github.com/shrenixcodes)** &nbsp;✦&nbsp; **[linkedin](https://www.linkedin.com/in/shreyan-bag-a81328351)** &nbsp;✦&nbsp; **[email](mailto:subhoberh2004@gmail.com)**
+**[portfolio](https://shrenixcodesportfolio.vercel.app/)** &nbsp;✦&nbsp; **[linkedin](https://www.linkedin.com/in/shreyan-bag-a81328351)** &nbsp;✦&nbsp; **[email](mailto:subhoberh2004@gmail.com)**
 
 <br/>
 
