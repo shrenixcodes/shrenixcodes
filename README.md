@@ -1,22 +1,38 @@
-<img src="assets/animations/ascii-hero.svg" width="720" alt="Shreyan Bag — AI/ML, backend and real-time systems. A slowly turning lattice sculpture drawn in ASCII characters sits beside the name." />
+<img src="assets/animations/ascii-hero.svg" width="100%" alt="Shreyan Bag — AI/ML, backend and real-time systems. A slowly turning Schwarz-P lattice sculpture drawn in ASCII characters sits beside the name." />
 
-I'm Shreyan, a computer science student specialising in AI & ML at SRM IST, Chennai. Most of what I build sits where models meet real systems: vision pipelines that have to keep up with a webcam, LLM tools that are honest about what they don't know, and backends that survive retries, restarts and bad input.
+<p align="center">
+  <a href="https://shrenixcodesportfolio.vercel.app/"><b>portfolio</b></a> &nbsp;✦&nbsp;
+  <a href="https://github.com/shrenixcodes"><b>github</b></a> &nbsp;✦&nbsp;
+  <a href="https://www.linkedin.com/in/shreyan-bag-a81328351"><b>linkedin</b></a> &nbsp;✦&nbsp;
+  <a href="mailto:subhoberh2004@gmail.com"><b>email</b></a>
+</p>
 
-I like understanding how things work underneath, so I also end up writing terminal tools in Rust, Android apps in Kotlin, game mods and the occasional browser game.
-
-<sub>**interests** &nbsp; applied ML & computer vision · LLM systems · backend, async & distributed systems · Android · developer tools · creative frontend</sub>
+<div align="center">
 
 <!-- recent:start -->
 <sub>lately pushed to &nbsp; [sonora](https://github.com/shrenixcodes/sonora) HTML · dec 01 &nbsp;·&nbsp; [RustGit](https://github.com/shrenixcodes/RustGit) TypeScript · nov 29 &nbsp;·&nbsp; [Lilt](https://github.com/shrenixcodes/Lilt) Rust · nov 25</sub>
 <!-- recent:end -->
 
+</div>
+
+&nbsp;
+
+Hey, I'm **Shreyan** `(｡•̀ᴗ-)✧` — a CS (AI & ML) student at **SRM IST, Chennai**, usually found convincing neural networks and distributed backends to behave in production.
+
+Most of what I build lives where models collide with real-world chaos: vision pipelines that actually have to keep up with a webcam, LLM tools honest enough to say *"I don't know"* instead of hallucinating with supreme confidence, and backends built to survive retries, restarts, and whatever creative payload the frontend just sent.
+
+I also have a chronic habit of popping the hood open to see how things tick — which is my excuse for writing terminal monitors in Rust, Android apps in Kotlin, FiveM mods, and the occasional browser game way past bedtime.
+
+<sub>**interests** &nbsp; `applied ML & vision` · `LLM systems` · `async & distributed backends` · `Android` · `developer tools` · `creative frontend`</sub><br/>
+<sub>† **currently** &nbsp; turning caffeine into side quests · refusing to ship unverified code</sub>
+
 &nbsp;
 
 ## portfolio
 
-<a href="https://shrenixcodesportfolio.vercel.app/"><img src="assets/portfolio.jpg" width="720" alt="Screenshot of shrenixcodesportfolio.vercel.app: a deep blue 3D room with the word ABOUT in huge black letters curving across its walls, and the about-me text wrapped around the room beneath it." /></a>
+<a href="https://shrenixcodesportfolio.vercel.app/"><img src="assets/portfolio.jpg" width="100%" alt="Screenshot of shrenixcodesportfolio.vercel.app: a deep blue 3D room with the word ABOUT in huge black letters curving across its walls, and the about-me text wrapped around the room beneath it." /></a>
 
-**[shrenixcodesportfolio.vercel.app](https://shrenixcodesportfolio.vercel.app/)** &nbsp;·&nbsp; a portfolio you step into: press **L** to enter a 3D room, look around with the mouse, and scroll to send each section (about, education, experience) wrapping around the walls in giant type.
+**[shrenixcodesportfolio.vercel.app](https://shrenixcodesportfolio.vercel.app/)** &nbsp;·&nbsp; because a sensible two-page PDF felt too boring: press <kbd>L</kbd> to step into a 3D room, look around with the mouse, and scroll to send each section (`about`, `education`, `experience`) wrapping around the walls in giant type.
 
 &nbsp;
 
@@ -24,51 +40,67 @@ I like understanding how things work underneath, so I also end up writing termin
 
 ### [Real-time visual voice activity detection](https://github.com/shrenixcodes/Real-Time-Visual-Voice-Activity-Detection)
 
-<sub>Python · OpenCV · MediaPipe · NumPy · asyncio · Whisper</sub>
+> Deciding whether the person in front of a ticket kiosk is speaking — using only video and zero audio.
 
-A webcam module for a ticket-kiosk agent that decides when the person in front of it is speaking, using only video. It picks one primary user out of everyone in frame (face area and centrality, then IoU tracking so a bystander can't take over), measures lip motion from MediaPipe landmarks, and emits debounced `speech_start` / `speech_end` events. The interesting part is the decision logic: separate start and end thresholds with hold times so it doesn't chatter, and lost faces treated as uncertainty rather than silence. An optional local Whisper stream transcribes only while the visual state says someone is talking. A [standalone version](https://github.com/shrenixcodes/standalone-Visual-Voice-Activity-Detection) exposes the pipeline as bounded `asyncio.Queue` stages behind a small async API.
+- **Primary speaker lock:** selects one subject via face area and centrality, then tracks via IoU so a curious bystander can't hijack the session.
+- **Anti-chatter hysteresis:** measures lip motion from MediaPipe landmarks through separate start/end thresholds and hold times; lost faces register as uncertainty rather than silence.
+- **On-demand ASR & async API:** optional local Whisper transcribes *only* while visual state says someone is talking; a [standalone version](https://github.com/shrenixcodes/standalone-Visual-Voice-Activity-Detection) exposes the pipeline as bounded `asyncio.Queue` stages.
 
-<a href="assets/animations/ascii-secondary.gif"><img src="assets/animations/ascii-secondary.png" width="720" alt="Still from an ASCII scope: a mouth drawn in characters beside a scrolling mouth-aspect-ratio trace that crosses a start threshold of 0.45 and an end threshold of 0.24, with the current state and last event below. Synthetic input. Links to the animated version." /></a>
+`Python` · `OpenCV` · `MediaPipe` · `NumPy` · `asyncio` · `Whisper`
 
-<sub>the same hysteresis, drawn in ASCII on a synthetic signal · [animated version](assets/animations/ascii-secondary.gif)</sub>
+<a href="assets/animations/ascii-secondary.gif"><img src="assets/animations/ascii-secondary.png" width="100%" alt="Still from an ASCII scope: a mouth drawn in characters beside a scrolling mouth-aspect-ratio trace that crosses a start threshold of 0.45 and an end threshold of 0.24, with the current state and last event below. Synthetic input. Links to the animated version." /></a>
+
+<sub>the same hysteresis state machine rendered in ASCII on a synthetic signal · [watch the live animated scope ↗](assets/animations/ascii-secondary.gif)</sub>
 
 ### [RepoLens](https://github.com/shrenixcodes/Repolens)
 
-<sub>Python · TypeScript · Tree-sitter · Docker</sub>
+> Local-first codebase intelligence that analyses first and explains second *(novel concept, I know)*.
 
-Local-first codebase intelligence. Instead of pasting files into a model and trusting its guess, it analyses the repository first: Tree-sitter and `ast` extract symbols, imports and calls into a dependency graph whose edges are marked resolved or unresolved, and search combines lexical, semantic and structural signals. A language model is optional and only explains what the analysis found. Runs offline by default.
+- **Static-first dependency graph:** Tree-sitter and `ast` extract symbols, imports, and call edges explicitly marked `resolved` or `unresolved` instead of pasting raw files into a model and hoping for vibes.
+- **Hybrid offline retrieval:** blends lexical, semantic, and structural signals; runs offline by default, with an optional LLM strictly to explain verified analysis findings.
+
+`Python` · `TypeScript` · `Tree-sitter` · `Docker`
 
 ### [Shipyard](https://github.com/shrenixcodes/shipyard)
 
-<sub>FastAPI · PostgreSQL · SQLAlchemy · Alembic · Docker · GitHub Actions · Prometheus · Grafana</sub>
+> A deliberately tiny API wrapped in an unreasonably serious delivery pipeline.
 
-A deliberately small API used to build the full delivery pipeline around it: unit, integration and container smoke tests, Trivy image scanning, publishing to GHCR only after the built image passes its own scan, scripted deployment with automatic rollback, real liveness/readiness separation, and a Prometheus and Grafana stack.
+- **Gated CI/CD:** unit, integration, and container smoke tests followed by Trivy scanning — images publish to GHCR *only* after passing their own scan, paired with scripted deploy and automatic rollback.
+- **Production telemetry:** genuine liveness vs. readiness probe separation wired into a Prometheus and Grafana observability stack.
+
+`FastAPI` · `PostgreSQL` · `SQLAlchemy` · `Alembic` · `Docker` · `GitHub Actions` · `Prometheus` · `Grafana`
 
 ### [Distributed job scheduler](https://github.com/shrenixcodes/Distributed-Job-Scheduler--codity-assignment)
 
-<sub>FastAPI · async SQLAlchemy · PostgreSQL · React · Docker</sub>
+> Background jobs that survive crashes, retries, and impatient clients.
 
-Priority queues with concurrency limits, fixed / linear / exponential retry policies, a dead-letter queue, worker heartbeats with graceful shutdown, and delayed and cron-scheduled jobs, with a React dashboard on top.
+- **Resilient execution:** priority queues with concurrency limits, delayed and cron-scheduled jobs, fixed / linear / exponential retry policies, and a dead-letter queue.
+- **Worker supervision:** heartbeats with graceful shutdown and a React ops dashboard on top.
+
+`FastAPI` · `async SQLAlchemy` · `PostgreSQL` · `React` · `Docker`
 
 ### [Neon Rush](https://github.com/shrenixcodes/neon-rush)
 
-<sub>TypeScript · React · Phaser 3 · Web Audio</sub>
+> Procedural endless runner — zero image or audio files committed to git.
 
-An endless runner where React and Phaser never touch each other's objects and talk only through a small typed event bus. Phaser is loaded lazily, which cut the initial bundle from 1.58 MB to 382 KB. Every visual is drawn procedurally and every sound is synthesised, so the repository has no image or audio files. Includes a seeded daily challenge and a ghost replay of your best run.
+- **Strict engine boundary:** React and Phaser 3 never touch each other's objects and communicate solely through a typed event bus.
+- **Zero-asset performance:** lazy-loading Phaser cut the initial bundle from **1.58 MB → 382 KB**; every sprite is drawn procedurally, every sound is synthesised via Web Audio, and daily runs include seeded challenges plus ghost replays.
+
+`TypeScript` · `React` · `Phaser 3` · `Web Audio`
 
 <details>
-<summary><b>more projects</b></summary>
+<summary><b>more projects · 7 more side quests</b></summary>
 <br/>
 
 | project | what it is | stack |
 |---|---|---|
-| [multi-agent research pipeline](https://github.com/shrenixcodes/agent-research-pipeline-mercor-capstone) | researcher → analyst → critic → writer, with a critic-driven revision loop and evidence traced back to source passages | Python · Pydantic · Claude API |
-| [WindLens](https://github.com/shrenixcodes/q7mx2vk9) | how reliable was a day-ahead UK wind forecast *at the time a buyer had to decide*; no look-ahead, MAE / RMSE / bias against metered generation | FastAPI · React · Elexon API |
-| [CivicPulse](https://github.com/shrenixcodes/civicpulse-civic-intelligence) | citizen complaints classified and clustered across English, Hindi and Tamil, ranked by a transparent priority formula | Next.js · Prisma · PostgreSQL |
-| [DeepFER](https://github.com/shrenixcodes/deepFER) | facial emotion recognition with a CNN baseline and MobileNetV2 transfer learning, on images, video and webcam | TensorFlow · OpenCV · Flask |
-| [prism_multichar](https://github.com/shrenixcodes/prism_multichar) | cinematic character selector for FiveM across Qbox, QBCore and ESX, with server-side validation on every write | Lua · JavaScript |
-| [legal case registry](https://github.com/shrenixcodes/Legal-Case-Analysis-Registry-) | full-stack case management and registry | Flask · MySQL |
-| [Ferrite](https://github.com/shrenixcodes/ferrite) | terminal system monitor; pre-1.0, see below | Rust · Ratatui |
+| [multi-agent research pipeline](https://github.com/shrenixcodes/agent-research-pipeline-mercor-capstone) | researcher → analyst → critic → writer, with a critic-driven revision loop and evidence traced back to source passages | `Python` · `Pydantic` · `Claude API` |
+| [WindLens](https://github.com/shrenixcodes/q7mx2vk9) | how reliable was a day-ahead UK wind forecast *at the time a buyer had to decide*; no look-ahead, MAE / RMSE / bias against metered generation | `FastAPI` · `React` · `Elexon API` |
+| [CivicPulse](https://github.com/shrenixcodes/civicpulse-civic-intelligence) | citizen complaints classified and clustered across English, Hindi and Tamil, ranked by a transparent priority formula | `Next.js` · `Prisma` · `PostgreSQL` |
+| [DeepFER](https://github.com/shrenixcodes/deepFER) | facial emotion recognition with a CNN baseline and MobileNetV2 transfer learning on images, video and webcam | `TensorFlow` · `OpenCV` · `Flask` |
+| [prism_multichar](https://github.com/shrenixcodes/prism_multichar) | cinematic character selector for FiveM across Qbox, QBCore and ESX, with server-side validation on every write | `Lua` · `JavaScript` |
+| [legal case registry](https://github.com/shrenixcodes/Legal-Case-Analysis-Registry-) | full-stack case management and registry | `Flask` · `MySQL` |
+| [Ferrite](https://github.com/shrenixcodes/ferrite) | terminal system monitor; pre-1.0, see below | `Rust` · `Ratatui` |
 
 </details>
 
@@ -76,8 +108,8 @@ An endless runner where React and Phaser never touch each other's objects and ta
 
 ## currently exploring
 
-- **[PINNs vs neural operators](https://github.com/shrenixcodes/pinn-vs-operators)** — when does training a neural operator beat re-solving parametric PDEs with FEM or retraining PINNs? A benchmark across Burgers, Darcy flow and heat conduction comparing PINN, DeepONet, FNO and PINO against FEM. Still in the research-foundation phase; no models yet.
-- **[Ferrite](https://github.com/shrenixcodes/ferrite)** — a Rust TUI system monitor at v0.2: CPU, memory, disk and network panels, a sortable process table and threshold alerts. Next up: decoupling collection from the render loop, and export.
+- **[PINNs vs neural operators](https://github.com/shrenixcodes/pinn-vs-operators)** &nbsp;`research` — when does training a neural operator beat re-solving parametric PDEs with FEM or retraining PINNs? Benchmarking PINN, DeepONet, FNO, and PINO against FEM across Burgers, Darcy flow, and heat conduction (research-foundation phase; no models trained yet).
+- **[Ferrite](https://github.com/shrenixcodes/ferrite)** &nbsp;`v0.2 · actively breaking things` — a Rust TUI system monitor with CPU, memory, disk, and network panels, a sortable process table, and threshold alerts. Next up: decoupling collection from the render loop and metric export.
 
 &nbsp;
 
@@ -85,13 +117,13 @@ An endless runner where React and Phaser never touch each other's objects and ta
 
 | area | tools |
 |---|---|
-| **languages** | Python, TypeScript / JavaScript, Java, C / C++, Kotlin, Rust, Lua, SQL |
-| **ml & vision** | PyTorch, TensorFlow / Keras, scikit-learn, XGBoost, OpenCV, MediaPipe, Whisper |
-| **llm systems** | RAG, multi-agent pipelines, typed tool contracts, Claude / Gemini / Vertex AI APIs |
-| **backend** | FastAPI, Flask, Node.js, asyncio, SQLAlchemy + Alembic, PostgreSQL, Prisma |
-| **frontend** | React, Next.js, Vite, Tailwind, Three.js / React Three Fiber, Phaser |
-| **mobile & desktop** | Kotlin, Jetpack Compose, Room, WorkManager, Electron, Ratatui |
-| **infra** | Docker, GitHub Actions, Prometheus, Grafana, Google Cloud, Linux |
+| **languages** | `Python` · `TypeScript` · `JavaScript` · `Java` · `C / C++` · `Kotlin` · `Rust` · `Lua` · `SQL` |
+| **ml & vision** | `PyTorch` · `TensorFlow / Keras` · `scikit-learn` · `XGBoost` · `OpenCV` · `MediaPipe` · `Whisper` |
+| **llm systems** | `RAG` · `multi-agent pipelines` · `typed tool contracts` · `Claude / Gemini / Vertex AI APIs` |
+| **backend** | `FastAPI` · `Flask` · `Node.js` · `asyncio` · `SQLAlchemy + Alembic` · `PostgreSQL` · `Prisma` |
+| **frontend** | `React` · `Next.js` · `Vite` · `Tailwind` · `Three.js / React Three Fiber` · `Phaser 3` |
+| **mobile & desktop** | `Kotlin` · `Jetpack Compose` · `Room` · `WorkManager` · `Electron` · `Ratatui` |
+| **infra** | `Docker` · `GitHub Actions` · `Prometheus` · `Grafana` · `Google Cloud` · `Linux` |
 
 &nbsp;
 
@@ -101,12 +133,12 @@ An endless runner where React and Phaser never touch each other's objects and ta
 |---|---|---|
 | **Junior AI Intern** · BlockRank | Jul – Oct 2026 | fine-tuned and deployed LLMs; built RAG systems, AI APIs and agent workflows |
 | **AI/ML Intern** · Labmentix | Jul – Sep 2026 | EDA through to models on vaccination, tourism, EMI, facial emotion and Flipkart data |
-| **Data Science Intern** · Yuva Intern × Henry Harvin | | the full data science lifecycle, ending in an end-to-end capstone |
+| **Data Science Intern** · Yuva Intern × Henry Harvin | Jul – Sep 2026 | the full data science lifecycle, ending in an end-to-end capstone |
 | **Robotics & Controls job simulation** · Johnson & Johnson MedTech | Jun 2026 | debugged control-system delays with Python tooling |
 | **AI Research Intern** · Agnirva Space Community | Feb – Apr 2025 | report on AI for space exploration and satellite systems |
-| **B.Tech CSE (AI & ML)** · SRM IST, Chennai | 2023 – present | |
+| **B.Tech CSE (AI & ML)** · SRM IST, Chennai | 2023 – present | main storyline † still loading... |
 
-<sub>**certifications** &nbsp; JPMorgan software engineering simulation · Google: Applying AI Principles, Generative AI · Vertex AI prompt design · Deloitte data analytics · Tata GenAI analytics · Mercor: intro to agents · NPTEL machine learning (IIT Kharagpur) · Cisco networking · C & C++ (Udemy)</sub>
+<sub>**certifications** &nbsp; JPMorgan software engineering simulation ✦ Google: Applying AI Principles, Generative AI ✦ Vertex AI prompt design ✦ Deloitte data analytics ✦ Tata GenAI analytics ✦ Mercor: intro to agents ✦ NPTEL machine learning (IIT Kharagpur) ✦ Cisco networking ✦ C &amp; C++ (Udemy)</sub>
 
 &nbsp;
 
@@ -116,12 +148,22 @@ An endless runner where React and Phaser never touch each other's objects and ta
 
 <img src="assets/activity.svg" width="100%" alt="Line chart of daily contributions over the last 31 days, with the peak day marked. Refreshed daily." />
 
-<sub>generated from the GitHub API by [scripts/stats.py](scripts/stats.py), refreshed daily by a GitHub Action</sub>
+<sub>live-pulled from the GitHub GraphQL API by [scripts/stats.py](scripts/stats.py) and refreshed daily via GitHub Actions — zero third-party stat servers were harmed</sub>
 
 &nbsp;
 
 ---
 
-**[portfolio](https://shrenixcodesportfolio.vercel.app/)** &nbsp;·&nbsp; **[github](https://github.com/shrenixcodes)** &nbsp;·&nbsp; **[linkedin](https://linkedin.com/in/shreyan-bag-a81328351)** &nbsp;·&nbsp; **[email](mailto:subhoberh2004@gmail.com)**
+<div align="center">
 
-<img src="assets/cat.svg" width="300" alt="ASCII cat typing on a laptop: it types 'konnichiwa, i'm shrenixcodes'." />
+<sub>still scrolling? same. if you're building something weird, useful, or mildly over-engineered — say hi (my inbox is open, and so are 47 terminal tabs).</sub>
+
+**[portfolio](https://shrenixcodesportfolio.vercel.app/)** &nbsp;✦&nbsp; **[github](https://github.com/shrenixcodes)** &nbsp;✦&nbsp; **[linkedin](https://www.linkedin.com/in/shreyan-bag-a81328351)** &nbsp;✦&nbsp; **[email](mailto:subhoberh2004@gmail.com)**
+
+<br/>
+
+<img src="assets/cat.svg" width="320" alt="ASCII cat typing on a laptop: it types 'konnichiwa, i'm shrenixcodes'." />
+
+<sub>konnichiwa `(｡•̀ᴗ-)✧` · powered by caffeine, curiosity &amp; questionable sleep schedules</sub>
+
+</div>

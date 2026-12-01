@@ -35,6 +35,21 @@ def find_font(candidates=FONT_CANDIDATES):
     raise SystemExit("no monospace font found; set ASCII_FONT to a .ttf path")
 
 
+def find_bold_font(regular_path):
+    """Best-effort bold variant next to regular_path, falling back to regular_path."""
+    replacements = [
+        ("consola.ttf", "consolab.ttf"),
+        ("DejaVuSansMono.ttf", "DejaVuSansMono-Bold.ttf"),
+        ("LiberationMono-Regular.ttf", "LiberationMono-Bold.ttf"),
+    ]
+    for src, dst in replacements:
+        if src in regular_path:
+            cand = regular_path.replace(src, dst)
+            if os.path.exists(cand):
+                return cand
+    return regular_path
+
+
 def hex_rgb(h):
     h = h.lstrip("#")
     return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4))
@@ -47,10 +62,11 @@ class Atlas:
         self.font_path = font_path or find_font()
         font = ImageFont.truetype(self.font_path, size)
         ascent, descent = font.getmetrics()
-        self.cw = int(round(font.getlength("M")))
-        self.ch = ascent + descent
+        self.cw = max(1, int(round(font.getlength("M"))))
+        self.ch = max(1, ascent + descent)
         self.sx, self.sy = sub
         self.glyphs = glyphs
+        self._glyph_map = {c: i for i, c in enumerate(glyphs)}
         maps = []
         for c in glyphs:
             im = Image.new("L", (self.cw, self.ch), 0)
@@ -58,7 +74,9 @@ class Atlas:
             maps.append(np.asarray(im, np.float32) / 255)
         self.bitmaps = np.stack(maps)  # (G, ch, cw)
         self.vectors = self._pool(self.bitmaps)
-        self.vectors /= self.vectors.max()
+        vmax = self.vectors.max()
+        if vmax > 0:
+            self.vectors /= vmax
 
     def _pool(self, maps):
         """Mean ink of each glyph in an sx-by-sy grid of sub-cells."""
@@ -72,7 +90,7 @@ class Atlas:
         return out
 
     def index(self, chars):
-        return [self.glyphs.index(c) for c in chars]
+        return [self._glyph_map[c] for c in chars]
 
     def match(self, src, rows, cols, contrast=1.6, allowed=None):
         """Pick a glyph per cell for a source image of shape (rows*sy, cols*sx) in 0..1.
@@ -109,10 +127,12 @@ class Atlas:
         return np.asarray(allowed)[d.argmin(axis=1)]
 
     def text_cells(self, idx, row, col, text):
-        """Write plain text into a glyph-index grid (characters missing from the atlas become spaces)."""
+        """Write plain text into a glyph-index grid (out-of-bounds or missing glyphs are handled safely)."""
+        if not (0 <= row < idx.shape[0]):
+            return
         for k, c in enumerate(text):
             if 0 <= col + k < idx.shape[1]:
-                idx[row, col + k] = self.glyphs.index(c) if c in self.glyphs else 0
+                idx[row, col + k] = self._glyph_map.get(c, 0)
 
     def compose(self, idx, level):
         """Glyph grid and per-cell intensity (0..1) -> grayscale image in 0..1."""
@@ -159,6 +179,21 @@ def scanlines(img, strength=0.18):
     out = img.copy()
     out[1::2] *= 1 - strength
     return out
+
+
+def frame_overlay(q, line_idx, tick_idx):
+    """Draw a 1px border and corner telemetry ticks directly onto a quantized palette canvas."""
+    h, w = q.shape
+    q[0, :] = line_idx
+    q[-1, :] = line_idx
+    q[:, 0] = line_idx
+    q[:, -1] = line_idx
+    t = 12
+    for x, y, sx, sy in ((8, 8, 1, 1), (w - 9, 8, -1, 1), (8, h - 9, 1, -1), (w - 9, h - 9, -1, -1)):
+        x_lo, x_hi = min(x, x + t * sx), max(x, x + t * sx) + 1
+        y_lo, y_hi = min(y, y + t * sy), max(y, y + t * sy) + 1
+        q[y, x_lo:x_hi] = tick_idx
+        q[y_lo:y_hi, x] = tick_idx
 
 
 def svg_rows(idx, lvl, glyphs, x0, y0, cw, ch, baseline, levels, dx=0):

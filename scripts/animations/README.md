@@ -5,11 +5,12 @@ Nothing in this folder runs in CI.
 
 The hero is an animated SVG (rows of text, one group per frame, switched by CSS) rather
 than a GIF: GitHub wraps README GIFs in a player that stays paused for visitors whose
-system asks for reduced motion, and SVG images are not wrapped.
+system asks for reduced motion, and SVG images are not wrapped (while still honouring
+`prefers-reduced-motion` inside the SVG stylesheet).
 
 ```bash
 pip install -r scripts/animations/requirements.txt
-python scripts/animations/generate_ascii_hero.py        # ascii-hero.svg + .png (add --gif for a GIF)
+python scripts/animations/generate_ascii_hero.py        # ascii-hero.svg (add --png / --gif as needed)
 python scripts/animations/generate_ascii_secondary.py   # ascii-secondary.gif + .png
 ```
 
@@ -33,5 +34,5 @@ exactly 90° per loop returns to the first frame. The scope's signal is periodic
 loop, and its state machine is run for two loops before recording.
 
 **Fonts.** Rendered with Consolas (glyph grid) and Consolas Bold (name). Elsewhere it
-falls back to DejaVu Sans Mono, or set `ASCII_FONT=/path/to/mono.ttf`. A different font
-gives slightly different glyph choices.
+falls back to DejaVu Sans Mono / Bold, or set `ASCII_FONT=/path/to/mono.ttf`. A different
+font gives slightly different glyph choices.

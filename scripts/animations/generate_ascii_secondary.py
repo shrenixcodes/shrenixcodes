@@ -10,12 +10,11 @@ recorded loop starts in exactly the state it ends in.
     python scripts/animations/generate_ascii_secondary.py   # writes assets/animations/ascii-secondary.{gif,png}
 """
 import argparse
-import math
 import os
 
 import numpy as np
 
-from asciikit import Atlas, Palette, save_gif, scanlines, star, type_layer
+from asciikit import Atlas, Palette, frame_overlay, save_gif, scanlines, star, type_layer
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 GLYPHS = "".join(map(chr, range(32, 127))) + "·→●○"
@@ -109,20 +108,36 @@ def polyline(w, h, xs, ys, width=1.2):
     return img
 
 
+def compute_layout(W, H, fine):
+    """Compute mouth and plot box coordinates scaled to the canvas size."""
+    mx0 = max(24, int(round(W * 28 / 720)))
+    mcols = max(20, int(round((W * 0.28) / fine.cw)))
+    px0 = mx0 + mcols * fine.cw + max(28, int(round(W * 40 / 720)))
+    right_pad = max(64, int(round(W * 72 / 720)))
+    pcols = max(24, (W - right_pad - px0) // fine.cw)
+    top = 46
+    bottom_pad = 54
+    prows = max(8, (H - top - bottom_pad) // fine.ch)
+    mrows = max(8, prows - 1)
+    my0 = top + ((prows - mrows) * fine.ch) // 2
+    return mx0, my0, mcols, mrows, px0, top, pcols, prows
+
+
 # ---------------------------------------------------------------- frames
 def build(args):
-    W, H = args.width, args.height
+    W, H = max(480, args.width), max(190, args.height)
     fine = Atlas(size=9, glyphs=GLYPHS)
     mono = fine.font_path
-    pal = Palette(steps=16, accents=["#ff2a2a"])
-    n = int(round(args.fps * args.seconds))
+    pal = Palette(steps=16, accents=["#ff2a2a", "#1d2130", "#b8c2dc"])
+    n = max(2, int(round(args.fps * args.seconds)))
     raw = mar_signal(n * SUB)
     trace, state, events = run_state_machine(raw, args.seconds)
 
-    # mouth box and plot box, in pixels
-    mx0, my0, mcols, mrows = 28, 52, 40, 12
-    px0, py0, pcols, prows = 268, 46, 76, 13
+    mx0, my0, mcols, mrows, px0, py0, pcols, prows = compute_layout(W, H, fine)
     vmax = .8
+    window_secs = "{:g}".format(args.seconds / 2)
+    start_lbl = "start {:.2f}".format(START).replace("0.", ".")
+    end_lbl = "end {:.2f}".format(END).replace("0.", ".")
 
     frames, stills = [], []
     for f in range(n):
@@ -146,7 +161,7 @@ def build(args):
         ys = (1 - np.clip(vals / vmax, 0, 1)) * (sh - 2) + 1
         line = polyline(sw * 2, sh * 2, xs * 2, ys * 2, width=1.6)
         line = line.reshape(sh, 2, sw, 2).mean(axis=(1, 3))
-        li, lm = fine.match_hybrid(line, prows, pcols, " .:", EDGES, edge_threshold=.2, contrast=1.8)
+        li, _ = fine.match_hybrid(line, prows, pcols, " .:", EDGES, edge_threshold=.2, contrast=1.8)
         lg = fine.compose(li, np.where(li > 0, .95, 0))
         # speaking spans: a faint floor of dots under the trace
         col_live = live[np.linspace(0, len(live) - 1, pcols).astype(int)]
@@ -156,11 +171,14 @@ def build(args):
         g[py0:py0 + lg.shape[0], px0:px0 + lg.shape[1]] = np.maximum(g[py0:py0 + lg.shape[0], px0:px0 + lg.shape[1]], lg)
 
         # thresholds, labels, events
-        items = [(28, 14, "visual vad", 11, .85, 2), (132, 14, "lip motion → speech events", 11, .55, 0),
-                 (W - 128, 14, "synthetic input", 11, .4, 0),
-                 (mx0, py0 + 13 * fine.ch + 8, "mouth roi", 10, .4, 0),
-                 (px0, py0 + lg.shape[0] + 8, "mouth aspect ratio · ema · last 3 s", 10, .4, 0)]
-        for thr, label, lvl in ((START, "start .45", .55), (END, "end .24", .35)):
+        items = [
+            (mx0 + 18, 16, "visual vad", 11, .88, 2),
+            (mx0 + 128, 16, "lip motion → speech events", 11, .60, 0),
+            (W - 134, 16, "synthetic input", 11, .45, 0),
+            (mx0, py0 + lg.shape[0] + 8, "mouth roi", 10, .48, 0),
+            (px0, py0 + lg.shape[0] + 8, "mouth aspect ratio · ema · last {} s".format(window_secs), 10, .48, 0),
+        ]
+        for thr, label, lvl in ((START, start_lbl, .58), (END, end_lbl, .38)):
             y = py0 + int((1 - thr / vmax) * (lg.shape[0] - 2)) + 1
             g[y, px0:px0 + lg.shape[1]:4] = np.maximum(g[y, px0:px0 + lg.shape[1]:4], lvl)
             items.append((px0 + lg.shape[1] + 6, y - 6, label, 9, lvl + .1, 0))
@@ -169,12 +187,14 @@ def build(args):
         if past:
             i, name, value = past[-1]
             ago = ((now - i) % len(trace)) / len(trace) * args.seconds
-            items.append((W - 300, H - 26, "{:<13} ema {:.2f}   {:4.1f}s ago".format(name, value, ago), 10, .6, 0))
-        items.append((46, H - 26, "speaking" if speaking else "idle", 10, .9 if speaking else .45, 0))
+            items.append((W - 296, H - 26, "{:<13} ema {:.2f}   {:4.1f}s ago".format(name, value, ago), 10, .64, 0))
+        items.append((mx0 + 20, H - 26, "speaking" if speaking else "idle", 10, .92 if speaking else .48, 0))
         g = np.maximum(g, type_layer(W, H, mono, items))
         g = scanlines(np.clip(g, 0, 1), .2)
         q = pal.quantize(g)
-        dot = (34, H - 19)
+        frame_overlay(q, pal.accent(1), pal.accent(2))
+        star(q, mx0 + 6, 22, 4.5, pal.accent(0))
+        dot = (mx0 + 6, H - 19)
         if speaking:
             star(q, dot[0], dot[1], 5, pal.accent(0))
         else:
@@ -186,7 +206,7 @@ def build(args):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    ap.add_argument("--width", type=int, default=720)
+    ap.add_argument("--width", type=int, default=900)
     ap.add_argument("--height", type=int, default=230)
     ap.add_argument("--fps", type=float, default=10)
     ap.add_argument("--seconds", type=float, default=6)

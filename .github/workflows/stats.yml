@@ -12,6 +12,7 @@ on:
     branches: [main]
     paths:
       - "scripts/stats.py"
+      - "tests/test_stats.py"
       - ".github/workflows/stats.yml"
 
 permissions:
@@ -28,8 +29,17 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
 
-      # stdlib only, so the runner's own python3 is enough. If the API fails the script
-      # exits before writing, the job fails visibly, and the last good assets stay live.
+      # stdlib only, so the runner's own python3 is enough. Run unit tests + mock dry-run
+      # first, then fetch live data; if the API fails, the script exits before writing.
+      - name: Verify stats generator
+        env:
+          MOCK: "1"
+        run: |
+          python3 -m unittest tests/test_stats.py
+          tmp=$(mktemp -d)
+          OUT_DIR="$tmp" python3 scripts/stats.py
+          rm -rf "$tmp"
+
       - name: Generate stats
         env:
           GITHUB_TOKEN: ${{ secrets.STATS_TOKEN || secrets.GITHUB_TOKEN }}
