@@ -9,7 +9,7 @@
 <div align="center">
 
 <!-- recent:start -->
-<sub>lately pushed to &nbsp; [Paisa-trail](https://github.com/shrenixcodes/Paisa-trail) Kotlin · dec 06 &nbsp;·&nbsp; [sonora](https://github.com/shrenixcodes/sonora) HTML · dec 05 &nbsp;·&nbsp; [Driver-drowsiness-detectionNNDL](https://github.com/shrenixcodes/Driver-drowsiness-detectionNNDL) Python · dec 01</sub>
+<sub>lately pushed to &nbsp; [sonora](https://github.com/shrenixcodes/sonora) HTML · dec 06 &nbsp;·&nbsp; [Paisa-trail](https://github.com/shrenixcodes/Paisa-trail) Kotlin · dec 06 &nbsp;·&nbsp; [Driver-drowsiness-detectionNNDL](https://github.com/shrenixcodes/Driver-drowsiness-detectionNNDL) Python · dec 01</sub>
 <!-- recent:end -->
 
 </div>
