@@ -9,7 +9,7 @@
 <div align="center">
 
 <!-- recent:start -->
-<sub>lately pushed to &nbsp; [RustGit](https://github.com/shrenixcodes/RustGit) TypeScript · dec 08 &nbsp;·&nbsp; [cocoverseN](https://github.com/shrenixcodes/cocoverseN) Python · dec 08 &nbsp;·&nbsp; [Lilt](https://github.com/shrenixcodes/Lilt) Rust · dec 07</sub>
+<sub>lately pushed to &nbsp; [sonora](https://github.com/shrenixcodes/sonora) HTML · dec 10 &nbsp;·&nbsp; [RustGit](https://github.com/shrenixcodes/RustGit) TypeScript · dec 08 &nbsp;·&nbsp; [cocoverseN](https://github.com/shrenixcodes/cocoverseN) Python · dec 08</sub>
 <!-- recent:end -->
 
 </div>
