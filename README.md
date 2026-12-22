@@ -9,7 +9,7 @@
 <div align="center">
 
 <!-- recent:start -->
-<sub>lately pushed to &nbsp; [EngineHealthMonitor](https://github.com/shrenixcodes/EngineHealthMonitor) C# · dec 20 &nbsp;·&nbsp; [FiveL](https://github.com/shrenixcodes/FiveL) Rust · dec 17 &nbsp;·&nbsp; [sonora](https://github.com/shrenixcodes/sonora) HTML · dec 16</sub>
+<sub>lately pushed to &nbsp; [nexusddi](https://github.com/shrenixcodes/nexusddi) Python · dec 20 &nbsp;·&nbsp; [EngineHealthMonitor](https://github.com/shrenixcodes/EngineHealthMonitor) C# · dec 20 &nbsp;·&nbsp; [FiveL](https://github.com/shrenixcodes/FiveL) Rust · dec 17</sub>
 <!-- recent:end -->
 
 </div>
